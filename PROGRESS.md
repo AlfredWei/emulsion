@@ -7,6 +7,13 @@ Running log of where this project stands. Update this whenever a milestone step 
 
 
 
+## Makefile targets for both channels, debug and release (2026-11-28, `chore/makefile-channel-targets`)
+
+Goal. The owner wants to start and debug the direct build and the Mac App Store build quickly from the Makefile. New targets: `dev-store` (store features, not sandboxed), `release` (the direct release bundle with models and helper, through `npm run build:release`), `release-store` (the sandboxed, ad hoc signed store bundle, through `scripts/lanes/build-sandboxed.sh`, bundle ID `dev.local.emulsion.mas` by default), and `run-release` and `run-release-store` to open them. The store flags are the same as the CI store job's.
+
+- **Verified.** `make -n` prints the expected commands for every new target. `make dev-store` started tauri with `cargo run --no-default-features --features channel-mas` (measured from its log), then was stopped before the window opened.
+- **Not verified.** A full `make release` or `make release-store` run (each takes minutes and fetches models). Windows, where `release-store` and `run-release*` do not apply.
+
 ## S9: online map and place search stay off in release builds until the user turns them on (2026-11-28, `feature/store-s9-maps-off-by-default`)
 
 Goal. The owner will sell Emulsion on the Mac App Store, paid upfront. Apple asks for a privacy policy that names what leaves the device, and D17 says online maps and place search are off by default in release builds and on in debug builds until the user turns them on. Now the catalog setting `online_map_enabled` ("1" or "0") holds the user's choice. With no stored value it falls back to `ONLINE_MAP_DEFAULT = cfg!(debug_assertions)` in `catalog/geo.rs`, the one place the default is decided. A stored value always wins, so the choice survives an upgrade. `geocode::search` and `reverse` take a `geocode::Settings` read once under the catalog lock and refuse with "Online map and place search are off" before any request. `get_map_settings` reports the switch and `set_online_map_enabled` sets it. On the frontend, `state/onlineMap.svelte.js` mirrors the backend value, so the map, the metadata panel and Settings change together. While it is off, the map shows a card that names the tile server and has a **Turn on online map** button, and Leaflet is not created at all. The metadata panel shows **Turn on online map and search** in place of the search box and hides **Look up place name**. Settings > Map has **Use the online map and place search**.

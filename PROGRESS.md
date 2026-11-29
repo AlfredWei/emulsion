@@ -7,6 +7,13 @@ Running log of where this project stands. Update this whenever a milestone step 
 
 
 
+## Makefile targets for both channels, debug and release (2026-11-28, `chore/makefile-channel-targets`)
+
+Goal. The owner wants to start and debug the direct build and the Mac App Store build quickly from the Makefile. New targets: `dev-store` (store features, not sandboxed), `release` (the direct release bundle with models and helper, through `npm run build:release`), `release-store` (the sandboxed, ad hoc signed store bundle, through `scripts/lanes/build-sandboxed.sh`, bundle ID `dev.local.emulsion.mas` by default), and `run-release` and `run-release-store` to open them. The store flags are the same as the CI store job's.
+
+- **Verified.** `make -n` prints the expected commands for every new target. `make dev-store` started tauri with `cargo run --no-default-features --features channel-mas` (measured from its log), then was stopped before the window opened.
+- **Not verified.** A full `make release` or `make release-store` run (each takes minutes and fetches models). Windows, where `release-store` and `run-release*` do not apply.
+
 ## S5: the licence change, the LibRaw CDDL election and the notice gaps (2026-11-26, `chore/store-s5-licence-terms`)
 
 Goal. The owner sells future versions of Emulsion closed on the Mac App Store (D8). This slice changes the licence terms, elects CDDL-1.0 for LibRaw, prepares the public repository for the source that LibRaw's and the MPL crates' licences ask for, and closes the three notice gaps the licence research memo of 2026-11-18 found. The merge waits for the owner to accept the memo's stated risk.

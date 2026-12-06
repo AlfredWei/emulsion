@@ -11,7 +11,7 @@ Running log of where this project stands. Update this whenever a milestone step 
 
 Goal. `git status` on the owner's checkout listed 8 untracked items that should stay on one machine: the `spikes/` experiment (about 220 MB), the NIND ISO 6400 test set (about 65 MB), and six upscale outputs and a lossless sample in `test_image/` (about 16 MB). They are now ignored, so nobody commits them by accident into a public repository. `.claude/launch.json` (the Vite dev launcher) is left untracked, because it is the owner's tool setting.
 
-- **Verified.** `git status` in the checkout that holds the files shows only `.claude/launch.json` after the change (measured).
+- **Verified.** `git check-ignore` reports all seven paths as ignored and `.claude/launch.json` as not ignored, and the tracked images in `test_image/` (no `-Enlarged-4x` in the name) are unaffected (measured).
 - **Not verified.** Where the test images came from and under which licence. The owner keeps them outside the repository.
 
 ## Makefile targets for both channels, debug and release (2026-11-28, `chore/makefile-channel-targets`)

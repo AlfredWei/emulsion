@@ -7,6 +7,13 @@ Running log of where this project stands. Update this whenever a milestone step 
 
 
 
+## Ignore local spikes and large test outputs (2026-12-06, `chore/gitignore-local-spikes-and-test-outputs`)
+
+Goal. `git status` on the owner's checkout listed 8 untracked items that should stay on one machine: the `spikes/` experiment (about 220 MB), the NIND ISO 6400 test set (about 65 MB), and six upscale outputs and a lossless sample in `test_image/` (about 16 MB). They are now ignored, so nobody commits them by accident into a public repository. `.claude/launch.json` (the Vite dev launcher) is left untracked, because it is the owner's tool setting.
+
+- **Verified.** `git status` in the checkout that holds the files shows only `.claude/launch.json` after the change (measured).
+- **Not verified.** Where the test images came from and under which licence. The owner keeps them outside the repository.
+
 ## Makefile targets for both channels, debug and release (2026-11-28, `chore/makefile-channel-targets`)
 
 Goal. The owner wants to start and debug the direct build and the Mac App Store build quickly from the Makefile. New targets: `dev-store` (store features, not sandboxed), `release` (the direct release bundle with models and helper, through `npm run build:release`), `release-store` (the sandboxed, ad hoc signed store bundle, through `scripts/lanes/build-sandboxed.sh`, bundle ID `dev.local.emulsion.mas` by default), and `run-release` and `run-release-store` to open them. The store flags are the same as the CI store job's.

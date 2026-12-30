@@ -35,3 +35,9 @@ models/lama_fp32.onnx
 
 # wdio backend traces (captured on CI runs; older ones were committed by mistake)
 app/logs/wdio-*.log
+
+# Local experiments and large test material that stay on one machine (spikes/ort-spike is 220 MB of build output)
+spikes/
+test_image/nind-iso6400/
+test_image/*-Enlarged-4x*.jpg
+test_image/5G4A9395-compressed-lossless.jpg
